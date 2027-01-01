@@ -18,7 +18,7 @@ checks GoEasyERP makes when an app is installed and built apply to every app, li
 
 | App | What it does | Newest version |
 | --- | --- | --- |
-| [Test Extension App](apps/test-extension-app.yaml) | An example of a released app: customer categories | 1.0.2 |
+| [Test Extension App](apps/test-extension-app.yaml) | An example of a released app: customer categories | 1.0.3 |
 
 ## Installing an app
 

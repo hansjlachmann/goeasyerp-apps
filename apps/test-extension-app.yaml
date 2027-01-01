@@ -3,7 +3,7 @@ id: c7c1e38d-51b4-453d-97ad-32fd54456d4b
 repository: https://github.com/hansjlachmann/goeasyerp-test-extension-app
 folder: extensions
 category: tools
-license: none
+license: MIT
 maintainers: [hansjlachmann]
 status: active
 description:
@@ -11,6 +11,12 @@ description:
   nb-NO: Et eksempel på en utgitt utvidelsesapp. Legger til kundekategorier på kundekortet og i kundelisten.
   da-DK: Et eksempel på en udgivet udvidelsesapp. Tilføjer kundekategorier på kundekortet og i kundelisten.
 releases:
+  - version: 1.0.3
+    tag: v1.0.3
+    commit: 595e24d09e77b2eb1dec3b8f67af61559a799f1b
+    base_min: 0.1.242
+    base_tested: 0.1.242
+    released: 2027-01-01
   - version: 1.0.2
     tag: v1.0.2
     commit: a9e779f707de9d6d73604cfc7ba4c9a2dc8b9df6
