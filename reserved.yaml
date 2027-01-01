@@ -27,7 +27,7 @@ reserved:
     numbers: {from: 50300, to: 50399}
     note: Planned.
 
-  - app: SAF-T Norway
+  - app: SAF-T Financial
     prefix: saft
     numbers: {from: 50400, to: 50499}
-    note: Planned.
+    note: Planned. Norway first, then Denmark.
