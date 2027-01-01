@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "An app in the GoEasyERP app list",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "repository", "category", "license", "maintainers", "status", "description", "releases"],
+  "properties": {
+    "id": {
+      "description": "The id in the app's application.yaml. Never changes.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "repository": {
+      "description": "The app's public GitHub repository.",
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+    },
+    "folder": {
+      "description": "The folder in the repository that holds application.yaml. Left out: the repository's root.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "category": {
+      "enum": ["finance", "sales", "purchases", "inventory", "projects", "fixed-assets", "reporting", "integration", "localization", "administration", "tools"]
+    },
+    "license": {
+      "description": "The licence's SPDX identifier, e.g. MIT, or none when the repository states no licence.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "homepage": { "type": "string", "pattern": "^https://" },
+    "maintainers": {
+      "description": "GitHub users who may change this file.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,39}$" }
+    },
+    "status": { "enum": ["active", "deprecated", "withdrawn"] },
+    "status_reason": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "description": {
+      "description": "What the app does, in plain text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en-US", "nb-NO", "da-DK"],
+      "properties": {
+        "en-US": { "$ref": "#/$defs/text" },
+        "nb-NO": { "$ref": "#/$defs/text" },
+        "da-DK": { "$ref": "#/$defs/text" }
+      }
+    },
+    "releases": {
+      "description": "The app's releases, newest first. Never changed or removed.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/release" }
+    }
+  },
+  "if": { "properties": { "status": { "const": "active" } } },
+  "else": { "required": ["status_reason"] },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-rc\\.[0-9]+)?$" },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "tag", "commit", "base_min", "base_tested", "released"],
+      "properties": {
+        "version": { "$ref": "#/$defs/version" },
+        "tag": { "type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-rc\\.[0-9]+)?$" },
+        "commit": { "description": "The full commit the tag points to.", "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "base_min": { "description": "The lowest base release the app works with (min_version in application.yaml).", "$ref": "#/$defs/version" },
+        "base_tested": { "description": "The base release the app was last tested with.", "$ref": "#/$defs/version" },
+        "released": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "withdrawn": { "const": true },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 300 }
+      },
+      "dependentRequired": { "withdrawn": ["reason"] }
+    }
+  }
+}

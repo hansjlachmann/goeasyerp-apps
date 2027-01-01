@@ -1,0 +1,33 @@
+# Number ranges and prefixes of GoEasyERP extension apps. An app uses its range for both objects
+# (tables, pages, reports, routines) and fields, and starts its own names with its prefix.
+#
+# A reservation is never changed, removed or given to another app. New apps take the next free
+# block of 100. Numbers below 50000 belong to the base application.
+#
+# id: the app's id in its application.yaml, added when the app has one.
+
+reserved:
+  - app: App template
+    prefix: myapp
+    numbers: {from: 50000, to: 50099}
+    note: The template's own example. A new app replaces these numbers with its own.
+
+  - app: Test Extension App
+    id: c7c1e38d-51b4-453d-97ad-32fd54456d4b
+    prefix: tea
+    numbers: {from: 50100, to: 50199}
+
+  - app: App skill example
+    prefix: lx
+    numbers: {from: 50200, to: 50299}
+    note: The example app in the GoEasyERP app skill.
+
+  - app: EHF Invoice
+    prefix: ehf
+    numbers: {from: 50300, to: 50399}
+    note: Planned.
+
+  - app: SAF-T Norway
+    prefix: saft
+    numbers: {from: 50400, to: 50499}
+    note: Planned.
